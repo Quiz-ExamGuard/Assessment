@@ -99,49 +99,62 @@
   <!-- ================= TEACHER LOGIN ================= -->
   <section id="teacherLoginScreen" class="screen">
 
-    <div class="login-card">
+    <div class="login-stage">
 
-      <div class="login-logo">
-        🛡️
+      <span class="deco deco-triangle" aria-hidden="true"></span>
+      <span class="deco deco-diamond" aria-hidden="true"></span>
+      <span class="deco deco-circle" aria-hidden="true"></span>
+      <span class="deco deco-block" aria-hidden="true"></span>
+
+      <div class="login-card">
+
+        <div class="tiles tiles-small" role="img" aria-label="EXAMGUARD">
+            <span class="tile t1">E</span>
+            <span class="tile t2">X</span>
+            <span class="tile t3">A</span>
+            <span class="tile t4">M</span>
+            <span class="tile t1">G</span>
+            <span class="tile t2">U</span>
+            <span class="tile t3">A</span>
+            <span class="tile t4">R</span>
+            <span class="tile t1">D</span>
+        </div>
+
+        <h2>Teacher sign in</h2>
+
+        <p>
+          Sign in with your teacher account to manage examinations.
+        </p>
+
+        <label for="teacherEmail">Email</label>
+
+        <input
+          id="teacherEmail"
+          type="email"
+          autocomplete="username"
+          placeholder="teacher@school.edu"
+        >
+
+        <label for="teacherPassword">Password</label>
+
+        <input
+          id="teacherPassword"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Enter password"
+        >
+
+        <button class="primary-btn full" onclick="teacherLogin()">
+          Sign in
+        </button>
+
+        <button class="text-btn" onclick="showHome()">
+          ← Back
+        </button>
+
+        <div id="loginMessage" class="form-message"></div>
+
       </div>
-
-      <div class="eyebrow">
-        TEACHER ACCESS
-      </div>
-
-      <h2>EXAMGUARD Teacher Portal</h2>
-
-      <p>
-        Sign in with your teacher account to manage examinations.
-      </p>
-
-      <label>Email</label>
-
-      <input
-        id="teacherEmail"
-        type="email"
-        autocomplete="username"
-        placeholder="teacher@school.edu"
-      >
-
-      <label>Password</label>
-
-      <input
-        id="teacherPassword"
-        type="password"
-        autocomplete="current-password"
-        placeholder="Enter password"
-      >
-
-      <button class="primary-btn full" onclick="teacherLogin()">
-        SIGN IN
-      </button>
-
-      <button class="text-btn" onclick="showHome()">
-        ← Back to Home
-      </button>
-
-      <div id="loginMessage" class="form-message"></div>
 
     </div>
 

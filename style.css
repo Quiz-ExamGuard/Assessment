@@ -370,37 +370,69 @@ body:has(#homeScreen.active) {
 
 /* ================= LOGIN ================= */
 
-.login-card {
-  width: min(450px, 92%);
-  margin: 70px auto;
-  padding: 35px;
-  background: white;
-  border-radius: 20px;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  text-align: center;
+body:has(#teacherLoginScreen.active) {
+  background: #0f2342;
 }
 
-.login-logo {
-  width: 70px;
-  height: 70px;
-  background: var(--navy);
-  color: white;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  margin: auto auto 20px;
-  font-size: 30px;
+#teacherLoginScreen {
+  font-family: "Nunito", "Trebuchet MS", Verdana, sans-serif;
+  background: linear-gradient(180deg, #0f3256 0%, #0f2342 100%);
+  min-height: calc(100vh - clamp(70px, 7.4vw, 140px));
+  overflow: hidden;
+}
+
+.login-stage {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(40px, 6.9vw, 132px) clamp(14px, 4vw, 76px) clamp(60px, 5.5vw, 105px);
+}
+
+#teacherLoginScreen .deco-triangle { top: clamp(60px, 6vw, 115px); }
+#teacherLoginScreen .deco-diamond  { top: clamp(20px, 2.4vw, 45px); }
+
+.login-card {
+  position: relative;
+  width: min(990px, 100%);
+  margin: 0 auto;
+  padding:
+    clamp(24px, 2.7vw, 51px)
+    clamp(18px, 3.5vw, 67px)
+    clamp(24px, 2.8vw, 54px);
+  background: #fff;
+  border-radius: clamp(28px, 2.5vw, 48px);
+  box-shadow:
+    0 clamp(-22px, -1.15vw, -12px) 0 #2672e8,
+    0 clamp(12px, 1.05vw, 20px) 0 rgba(4, 14, 32, .6);
+  text-align: center;
+  color: #0b0f14;
+}
+
+.tiles-small {
+  display: flex;
+  justify-content: center;
+  gap: clamp(2px, .2vw, 4px);
+}
+
+.tiles-small .tile {
+  width: clamp(26px, 3.4vw, 65px);
+  aspect-ratio: 65 / 80;
+  border-radius: clamp(6px, .55vw, 10px);
+  font-size: clamp(18px, 2.6vw, 50px);
+  box-shadow: 0 clamp(2px, .2vw, 4px) 0 rgba(3, 12, 28, .5);
 }
 
 .login-card h2 {
-  margin: 8px 0;
+  margin: clamp(18px, 1.9vw, 36px) 0 clamp(6px, .6vw, 12px);
+  font-size: clamp(28px, 2.55vw, 48px);
+  font-weight: 900;
+  line-height: 1.15;
 }
 
 .login-card p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 25px;
+  margin: 0 0 clamp(14px, 1.3vw, 25px);
+  font-size: clamp(14px, 1.2vw, 23px);
+  font-weight: 600;
+  color: #3b4a63;
 }
 
 .login-card label,
@@ -1860,3 +1892,86 @@ sup, sub {
 
 .math-toolbar .mt-upload { border-color: var(--blue); color: var(--blue); }
 .mt-note { font-size: 12px; font-weight: 600; margin-left: 4px; }
+
+
+/* ================= TEACHER LOGIN FORM ================= */
+
+#teacherLoginScreen label {
+  margin: clamp(10px, .9vw, 17px) 0 clamp(6px, .45vw, 9px) clamp(4px, .3vw, 6px);
+  font-size: clamp(14px, 1.1vw, 21px);
+  font-weight: 800;
+  color: #172033;
+}
+
+#teacherLoginScreen input {
+  height: clamp(52px, 4.2vw, 80px);
+  padding: 0 clamp(18px, 1.6vw, 30px);
+  border: 3px solid #cfd6f0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: clamp(16px, 1.35vw, 26px);
+  font-weight: 800;
+  color: #172033;
+}
+
+#teacherLoginScreen input::placeholder {
+  color: #6b7a99;
+  opacity: 1;
+}
+
+#teacherLoginScreen input:focus {
+  border-color: #2672e8;
+  box-shadow: 0 0 0 4px rgba(38, 114, 232, .18);
+}
+
+#teacherLoginScreen .primary-btn {
+  display: block;
+  height: clamp(58px, 5.2vw, 100px);
+  margin-top: clamp(22px, 1.95vw, 37px);
+  border-radius: clamp(18px, 1.5vw, 28px);
+  background: #2672e8;
+  font-family: inherit;
+  font-size: clamp(20px, 1.7vw, 32px);
+  font-weight: 900;
+  box-shadow: 0 clamp(5px, .47vw, 9px) 0 #a9b3cf;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+#teacherLoginScreen .primary-btn:hover {
+  background: #2672e8;
+  transform: none;
+  filter: brightness(1.07);
+}
+
+#teacherLoginScreen .primary-btn:active {
+  transform: translateY(clamp(3px, .3vw, 6px));
+  box-shadow: 0 clamp(2px, .17vw, 3px) 0 #a9b3cf;
+}
+
+#teacherLoginScreen .primary-btn:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+#teacherLoginScreen .primary-btn:focus-visible,
+#teacherLoginScreen .text-btn:focus-visible {
+  outline: 4px solid #fbbf24;
+  outline-offset: 4px;
+}
+
+#teacherLoginScreen .text-btn {
+  margin-top: clamp(16px, 1.5vw, 28px);
+  font-family: inherit;
+  font-size: clamp(18px, 1.37vw, 26px);
+  font-weight: 800;
+  color: #172033;
+}
+
+#teacherLoginScreen .form-message {
+  font-size: clamp(13px, 1vw, 19px);
+  font-weight: 700;
+}
+
+#teacherLoginScreen .form-message:empty {
+  display: none;
+}
