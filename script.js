@@ -186,7 +186,7 @@ function setNetworkStatus(state) {
 
   pill.textContent =
     state === "online"
-      ? "Online"
+      ? "Connected"
       : state === "offline"
         ? "Offline"
         : "Not set up";
