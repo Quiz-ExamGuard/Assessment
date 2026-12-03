@@ -97,7 +97,7 @@
 
 
   <!-- ================= TEACHER LOGIN ================= -->
-  <section id="teacherLoginScreen" class="screen">
+  <section id="teacherLoginScreen" class="screen themed auth-screen">
 
     <div class="login-stage">
 
@@ -162,22 +162,76 @@
 
 
   <!-- ================= TEACHER DASHBOARD ================= -->
-  <section id="teacherDashboard" class="screen">
+  <section id="teacherDashboard" class="screen themed">
 
     <div class="dashboard-container">
 
+    <div class="dash-layout">
+
+      <!-- ===== SIDEBAR ===== -->
+      <aside class="dash-side">
+
+        <nav class="dashboard-tabs" aria-label="Teacher navigation">
+
+          <div class="side-title">Teacher navigation</div>
+
+          <button class="dash-tab active" data-tab="overviewTab"
+            onclick="openTeacherTab('overviewTab',this)">
+            <span class="tab-ico">📊</span><span>Overview</span>
+          </button>
+
+          <button class="dash-tab" data-tab="classesTab"
+            onclick="openTeacherTab('classesTab',this)">
+            <span class="tab-ico">👥</span><span>Classes</span>
+          </button>
+
+          <button class="dash-tab" data-tab="questionsTab"
+            onclick="openTeacherTab('questionsTab',this)">
+            <span class="tab-ico">📝</span><span>Question Bank</span>
+          </button>
+
+          <button class="dash-tab" data-tab="examsTab"
+            onclick="openTeacherTab('examsTab',this)">
+            <span class="tab-ico">📋</span><span>Exams &amp; Quizzes</span>
+          </button>
+
+          <button class="dash-tab" data-tab="monitorTab"
+            onclick="openTeacherTab('monitorTab',this)">
+            <span class="tab-ico">📡</span><span>Live Monitoring</span>
+          </button>
+
+          <button class="dash-tab" data-tab="resultsTab"
+            onclick="openTeacherTab('resultsTab',this)">
+            <span class="tab-ico">🏆</span><span>Results</span>
+          </button>
+
+        </nav>
+
+        <div id="sideStatus" class="side-status">
+          <strong><span class="status-dot"></span>No active exam</strong>
+          <span>Create an exam to begin</span>
+        </div>
+
+      </aside>
+
+
+      <!-- ===== MAIN ===== -->
+      <div class="dash-main">
+
       <div class="dashboard-header">
 
-        <div>
-          <div class="eyebrow">
-            TEACHER CONTROL CENTER
-          </div>
-
+        <div class="dash-head-text">
           <h2>EXAMGUARD Dashboard</h2>
 
-          <p>
-            Manage classes, examinations, monitoring and results.
-          </p>
+          <p>Manage classes, examinations, monitoring and results.</p>
+
+          <button
+            id="studentLinkPill"
+            class="students-open hidden"
+            onclick="copyStudentLink()"
+          >
+            Students open: <b id="studentLink"></b>
+          </button>
         </div>
 
         <div class="dashboard-actions">
@@ -197,7 +251,6 @@
       <div class="stats-grid">
 
         <div class="stat-card">
-          <div class="stat-icon blue">👥</div>
           <div>
             <span>Classes</span>
             <strong id="classCount">0</strong>
@@ -205,7 +258,6 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon purple">📝</div>
           <div>
             <span>Questions</span>
             <strong id="questionCount">0</strong>
@@ -213,7 +265,6 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon orange">📋</div>
           <div>
             <span>Exams</span>
             <strong id="examCount">0</strong>
@@ -221,60 +272,11 @@
         </div>
 
         <div class="stat-card">
-          <div class="stat-icon green">📊</div>
           <div>
             <span>Submissions</span>
             <strong id="submissionCount">0</strong>
           </div>
         </div>
-
-      </div>
-
-
-      <!-- TABS -->
-      <div class="dashboard-tabs">
-
-        <button
-          class="dash-tab active"
-          onclick="openTeacherTab('overviewTab',this)"
-        >
-          Overview
-        </button>
-
-        <button
-          class="dash-tab"
-          onclick="openTeacherTab('classesTab',this)"
-        >
-          Classes
-        </button>
-
-        <button
-          class="dash-tab"
-          onclick="openTeacherTab('questionsTab',this)"
-        >
-          Question Bank
-        </button>
-
-        <button
-          class="dash-tab"
-          onclick="openTeacherTab('examsTab',this)"
-        >
-          Exams & Quizzes
-        </button>
-
-        <button
-          class="dash-tab"
-          onclick="openTeacherTab('monitorTab',this)"
-        >
-          Live Monitoring
-        </button>
-
-        <button
-          class="dash-tab"
-          onclick="openTeacherTab('resultsTab',this)"
-        >
-          Results
-        </button>
 
       </div>
 
@@ -867,52 +869,60 @@
 
       </div>
 
+      </div>
+      </div>
+
     </div>
 
   </section>
 
 
   <!-- ================= STUDENT JOIN ================= -->
-  <section id="studentJoinScreen" class="screen">
+  <section id="studentJoinScreen" class="screen themed auth-screen">
 
-    <div class="student-join">
+    <div class="login-stage">
 
-      <div class="student-brand">
-        <div class="brand-icon">EG</div>
+      <span class="deco deco-triangle" aria-hidden="true"></span>
+      <span class="deco deco-diamond" aria-hidden="true"></span>
+      <span class="deco deco-circle" aria-hidden="true"></span>
+      <span class="deco deco-block" aria-hidden="true"></span>
 
-        <h2>EXAMGUARD</h2>
+      <div class="login-card card-green">
 
-        <p>Student Examination Portal</p>
-      </div>
-
-      <div class="join-card">
-
-        <div class="eyebrow">
-          JOIN EXAMINATION
+        <div class="tiles tiles-small" role="img" aria-label="EXAMGUARD">
+          <span class="tile t1">E</span>
+          <span class="tile t2">X</span>
+          <span class="tile t3">A</span>
+          <span class="tile t4">M</span>
+          <span class="tile t1">G</span>
+          <span class="tile t2">U</span>
+          <span class="tile t3">A</span>
+          <span class="tile t4">R</span>
+          <span class="tile t1">D</span>
         </div>
 
-        <h2>Enter Examination</h2>
+        <h2>Join an exam</h2>
 
-        <p>
-          Enter the examination code provided by your teacher.
-        </p>
+        <p>Enter the examination code provided by your teacher.</p>
 
-        <label>Exam Code</label>
+        <label for="joinExamCode">Exam Code</label>
 
         <input
           id="joinExamCode"
+          class="code-input"
           maxlength="8"
+          autocomplete="off"
           placeholder="Example: GMX482"
         >
 
-        <label>Surname</label>
+        <label for="studentSurname">Surname</label>
 
         <input
           id="studentSurname"
           placeholder="e.g. Dela Cruz"
         >
 
-        <label>Given Name</label>
+        <label for="studentGivenName">Given Name</label>
 
         <input
           id="studentGivenName"
@@ -922,7 +932,7 @@
         <div class="name-row">
 
           <div>
-            <label>Middle Initial</label>
+            <label for="studentMiddleInitial">Middle Initial</label>
 
             <input
               id="studentMiddleInitial"
@@ -932,7 +942,7 @@
           </div>
 
           <div>
-            <label>Suffix</label>
+            <label for="studentSuffix">Suffix</label>
 
             <input
               id="studentSuffix"
@@ -942,7 +952,7 @@
 
         </div>
 
-        <label>Sex</label>
+        <label for="studentSex">Sex</label>
 
         <select id="studentSex">
           <option value="" disabled selected>Select sex</option>
@@ -954,17 +964,17 @@
           class="primary-btn full"
           onclick="joinExam()"
         >
-          JOIN EXAMINATION
+          Join exam
         </button>
-
-        <div id="joinMessage" class="form-message"></div>
 
         <button
           class="text-btn"
           onclick="showHome()"
         >
-          ← Return to Home
+          ← Back
         </button>
+
+        <div id="joinMessage" class="form-message"></div>
 
       </div>
 
@@ -974,19 +984,28 @@
 
 
   <!-- ================= STUDENT READY ================= -->
-  <section id="studentReadyScreen" class="screen">
+  <section id="studentReadyScreen" class="screen themed auth-screen">
 
-    <div class="student-join">
+    <div class="login-stage">
 
-      <div class="student-brand">
-        <div class="brand-icon">EG</div>
+      <span class="deco deco-triangle" aria-hidden="true"></span>
+      <span class="deco deco-diamond" aria-hidden="true"></span>
+      <span class="deco deco-circle" aria-hidden="true"></span>
+      <span class="deco deco-block" aria-hidden="true"></span>
 
-        <h2>EXAMGUARD</h2>
+      <div class="login-card card-green ready-card">
 
-        <p>Student Examination Portal</p>
-      </div>
-
-      <div class="join-card ready-card">
+        <div class="tiles tiles-small" role="img" aria-label="EXAMGUARD">
+          <span class="tile t1">E</span>
+          <span class="tile t2">X</span>
+          <span class="tile t3">A</span>
+          <span class="tile t4">M</span>
+          <span class="tile t1">G</span>
+          <span class="tile t2">U</span>
+          <span class="tile t3">A</span>
+          <span class="tile t4">R</span>
+          <span class="tile t1">D</span>
+        </div>
 
         <div id="readyEyebrow" class="eyebrow">
           WAITING ROOM
@@ -1081,7 +1100,7 @@
 
 
   <!-- ================= STUDENT EXAM ================= -->
-  <section id="studentExamScreen" class="screen">
+  <section id="studentExamScreen" class="screen themed">
 
     <div class="student-exam-container">
 
@@ -1194,9 +1213,16 @@
 
 
   <!-- ================= STUDENT RESULT ================= -->
-  <section id="studentResultScreen" class="screen">
+  <section id="studentResultScreen" class="screen themed auth-screen">
 
-    <div class="result-screen">
+    <div class="login-stage">
+
+      <span class="deco deco-triangle" aria-hidden="true"></span>
+      <span class="deco deco-diamond" aria-hidden="true"></span>
+      <span class="deco deco-circle" aria-hidden="true"></span>
+      <span class="deco deco-block" aria-hidden="true"></span>
+
+      <div class="login-card card-green result-card">
 
       <div id="studentResultIcon" class="result-icon">
         ✓
@@ -1221,11 +1247,13 @@
       </div>
 
       <button
-        class="primary-btn"
+        class="primary-btn full"
         onclick="showHome()"
       >
-        RETURN TO HOME
+        Return to home
       </button>
+
+      </div>
 
     </div>
 

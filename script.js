@@ -1388,7 +1388,16 @@ function openTeacherTab(
     .classList.add("active");
 
 
-  if (button) {
+  const sideButton =
+    document.querySelector(
+      '.dash-tab[data-tab="' + tabID + '"]'
+    );
+
+  if (sideButton) {
+
+    sideButton.classList.add("active");
+
+  } else if (button) {
 
     button.classList.add("active");
 
@@ -2584,6 +2593,8 @@ function renderActiveExam() {
 
   const activeExam =
     db.exams.find(exam => exam.status === "OPEN");
+
+  updateSideStatus(activeExam);
 
 
   if (!activeExam) {
@@ -5608,6 +5619,103 @@ if (CONFIG.END_ON_WINDOW_BLUR) {
   window.addEventListener("blur", endExamForLeaving);
 
 }
+
+
+/* =========================================================
+   DASHBOARD SIDEBAR STATUS + STUDENT LINK
+   ========================================================= */
+
+function updateSideStatus(activeExam) {
+
+  const box = document.getElementById("sideStatus");
+
+  if (!box) return;
+
+  if (!activeExam) {
+
+    box.className = "side-status";
+
+    box.innerHTML =
+      '<strong><span class="status-dot"></span>No active exam</strong>' +
+      "<span>Create an exam to begin</span>";
+
+    return;
+
+  }
+
+  const started = !!activeExam.startedAt;
+
+  box.className =
+    "side-status " + (started ? "live" : "open");
+
+  box.innerHTML =
+    '<strong><span class="status-dot"></span>' +
+    (started ? "Exam in progress" : "Waiting room open") +
+    "</strong>" +
+    "<span>" + escapeHTML(activeExam.title) +
+    " · " + escapeHTML(String(activeExam.code)) + "</span>";
+
+}
+
+
+function getStudentLink() {
+
+  if (!/^https?:$/.test(location.protocol)) return "";
+
+  return location.href
+    .split(/[?#]/)[0]
+    .replace(/index\.html$/, "")
+    .replace(/\/$/, "");
+
+}
+
+
+function setupStudentLink() {
+
+  const pill = document.getElementById("studentLinkPill");
+
+  const link = getStudentLink();
+
+  if (!pill || !link) return;
+
+  document.getElementById("studentLink").textContent = link;
+
+  if (/\/\/(localhost|127\.0\.0\.1)/.test(link)) {
+
+    pill.title =
+      "Open this dashboard with your computer's network address " +
+      "(for example http://192.168.1.5:3000) so students on other " +
+      "devices can join.";
+
+  }
+
+  pill.classList.remove("hidden");
+
+}
+
+
+function copyStudentLink() {
+
+  const link = getStudentLink();
+
+  if (!link) return;
+
+  if (navigator.clipboard) {
+
+    navigator.clipboard.writeText(link).then(
+      () => showToast("Student link copied."),
+      () => showToast(link)
+    );
+
+  } else {
+
+    showToast(link);
+
+  }
+
+}
+
+setupStudentLink();
 
 if (!sb) {
 
