@@ -3208,3 +3208,30 @@ tbody tr:hover {
 }
 
 .start-bar { margin-bottom: clamp(14px, 1.3vw, 24px); }
+
+
+/* ================= TEACHER SIGN-IN: COMPACT BUTTON ================= */
+
+#teacherLoginScreen .login-card {
+  width: min(760px, 100%);
+  max-width: 100%;
+}
+
+#teacherLoginScreen .primary-btn,
+#teacherLoginScreen .primary-btn.full {
+  width: min(100%, 320px);
+  height: clamp(44px, 3.2vw, 58px);
+  margin: clamp(18px, 1.6vw, 28px) auto 0;
+  border-radius: clamp(14px, 1.1vw, 20px);
+  font-size: clamp(16px, 1.2vw, 21px);
+  box-shadow: 0 clamp(3px, .28vw, 5px) 0 #a9b3cf;
+}
+
+#teacherLoginScreen .primary-btn:active {
+  box-shadow: 0 1px 0 #a9b3cf;
+}
+
+#teacherLoginScreen .text-btn {
+  margin-top: clamp(10px, 1vw, 18px);
+  font-size: clamp(15px, 1.1vw, 20px);
+}
